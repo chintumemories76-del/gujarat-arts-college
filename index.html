@@ -1,12 +1,177 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gujarat Arts College</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gujarat Arts College</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#202943}
+header{background:#142b52;color:white;padding:22px 16px;text-align:center}
+header h1{margin:5px;font-size:25px}
+nav{background:#203d6b;padding:12px;display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+main{max-width:950px;margin:20px auto;padding:15px}
+.hero{background:linear-gradient(120deg,#18345f,#3977b9);color:white;padding:35px 20px;border-radius:15px;text-align:center}
+.hero h2{font-size:27px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:12px;box-shadow:0 3px 12px #0001}
+h2{color:#203d6b}
+button{background:#244e83;color:white;border:0;border-radius:7px;padding:11px 17px;margin:5px;cursor:pointer}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd3df;border-radius:7px}
+.page{display:none}
+.page.active{display:block}
+footer{text-align:center;background:#142b52;color:white;padding:20px;margin-top:30px}
+li{margin:10px 0}
+</style>
 </head>
 <body>
-  <h1>Welcome to Gujarat Arts College</h1>
-  <p>Welcome to our official college website.</p>
+<header>
+<h1>GUJARAT ARTS COLLEGE</h1>
+<p>ગુજરાત આર્ટ્સ કોલેજ</p>
+<p>Knowledge • Education • Excellence</p>
+</header>
+
+<nav>
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#" onclick="showPage('student')">Student Login</a>
+<a href="#" onclick="showPage('admin')">Admin Login</a>
+<a href="#" onclick="showPage('notices')">Notices</a>
+<a href="#" onclick="showPage('contact')">Contact</a>
+</nav>
+
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<h2>Welcome to Gujarat Arts College</h2>
+<p>ગુજરાત આર્ટ્સ કોલેજમાં આપનું સ્વાગત છે</p>
+<p>Learn Today, Lead Tomorrow.</p>
+<button onclick="showPage('student')">Student Login</button>
+<button onclick="showPage('contact')">Admission Enquiry</button>
+</div>
+<div class="card">
+<h2>About Our College</h2>
+<p>Gujarat Arts College is dedicated to education, knowledge and the overall development of students.</p>
+<p>અમારી કોલેજ વિદ્યાર્થીઓના શિક્ષણ અને સર્વાંગી વિકાસ માટે સમર્પિત છે.</p>
+</div>
+<div class="card">
+<h2>Our Facilities</h2>
+<ul><li>Library</li><li>Experienced Faculty</li><li>Study Materials</li><li>Student Support</li></ul>
+</div>
+</section>
+
+<section id="student" class="page">
+<div class="card">
+<h2>Student Login</h2>
+<p>Enter your details to open the demo student dashboard.</p>
+<input id="studentName" placeholder="Student Name">
+<input id="studentId" placeholder="Student ID">
+<button onclick="studentLogin()">Login</button>
+<p id="studentMessage"></p>
+</div>
+<div id="studentDashboard" class="card" style="display:none">
+<h2>Student Dashboard</h2>
+<p id="welcomeStudent"></p>
+<button onclick="showPage('notices')">Notices</button>
+<button onclick="showPage('materials')">Study Materials</button>
+<button onclick="showPage('timetable')">Class Timetable</button>
+<button onclick="showPage('results')">Results & Attendance</button>
+</div>
+</section>
+
+<section id="admin" class="page">
+<div class="card">
+<h2>College Admin Login</h2>
+<p>Demo access only. Enter the demo code: <b>COLLEGE123</b></p>
+<input id="adminName" placeholder="Admin Name">
+<input id="adminCode" placeholder="Demo Access Code">
+<button onclick="adminLogin()">Login</button>
+<p id="adminMessage"></p>
+</div>
+<div id="adminDashboard" class="card" style="display:none">
+<h2>College Admin Dashboard</h2>
+<p>Welcome, College Admin.</p>
+<p>This is a front-end demo dashboard.</p>
+<button onclick="showPage('notices')">View Notices</button>
+<button onclick="showPage('timetable')">View Timetable</button>
+</div>
+</section>
+
+<section id="notices" class="page">
+<div class="card">
+<h2>College Notices / કોલેજ સૂચનાઓ</h2>
+<ul>
+<li>Welcome to Gujarat Arts College website.</li>
+<li>Students should contact the college office for examination updates.</li>
+<li>Check with your department for the latest academic notices.</li>
+</ul>
+</div>
+</section>
+
+<section id="materials" class="page">
+<div class="card">
+<h2>Study Materials</h2>
+<p>Department: Political Science</p>
+<p>Study materials will be added here by the college.</p>
+<p>વિદ્યાર્થીઓ માટે અભ્યાસ સામગ્રી અહીં ઉપલબ્ધ થશે.</p>
+</div>
+</section>
+
+<section id="timetable" class="page">
+<div class="card">
+<h2>Class Timetable</h2>
+<p>Class timetable will be updated by the college.</p>
+<p>વર્ગનું સમયપત્રક કોલેજ દ્વારા અપડેટ કરવામાં આવશે.</p>
+</div>
+</section>
+
+<section id="results" class="page">
+<div class="card">
+<h2>Results & Attendance</h2>
+<p>For official attendance and examination results, contact the college office.</p>
+<p>હાજરી અને પરિણામ માટે કોલેજ ઓફિસનો સંપર્ક કરો.</p>
+</div>
+</section>
+
+<section id="contact" class="page">
+<div class="card">
+<h2>Admission Enquiry</h2>
+<input placeholder="Your Name">
+<input placeholder="Mobile Number">
+<input placeholder="Course / Class">
+<button onclick="alert('Demo form only. Please contact the college office.')">Submit Enquiry</button>
+<p>For official admission information, contact the college office.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Gujarat Arts College</p>
+<p>Official college information should be confirmed with the college office.</p>
+</footer>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+function studentLogin(){
+let name=document.getElementById('studentName').value.trim();
+let id=document.getElementById('studentId').value.trim();
+if(!name||!id){document.getElementById('studentMessage').innerText='Please enter your name and Student ID.';return;}
+document.getElementById('studentMessage').innerText='Demo login successful!';
+document.getElementById('welcomeStudent').innerText='Welcome, '+name+'!';
+document.getElementById('studentDashboard').style.display='block';
+}
+function adminLogin(){
+let name=document.getElementById('adminName').value.trim();
+let code=document.getElementById('adminCode').value;
+if(!name||!code){document.getElementById('adminMessage').innerText='Please enter name and code.';return;}
+if(code!=='COLLEGE123'){document.getElementById('adminMessage').innerText='Incorrect demo code.';return;}
+document.getElementById('adminMessage').innerText='Demo login successful!';
+document.getElementById('adminDashboard').style.display='block';
+}
+</script>
 </body>
 </html>
